@@ -1,13 +1,19 @@
+// This file has been automatically migrated to valid ESM format by Storybook.
+import { fileURLToPath } from "node:url";
+import { dirname } from "node:path";
+import { createRequire } from "node:module";
 import type { StorybookConfig } from '@storybook/react-webpack5';
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+const require = createRequire(import.meta.url);
 const path = require('path');
 
 const config: StorybookConfig = {
-	stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
-	addons: [
+    stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
+
+    addons: [
         '@storybook/addon-links',
-        '@storybook/addon-essentials',
         '@storybook/addon-onboarding',
-        '@storybook/addon-interactions',
         '@storybook/addon-styling-webpack',
         {
 			name: '@storybook/addon-styling-webpack',
@@ -60,9 +66,11 @@ const config: StorybookConfig = {
 				],
 			},
 		},
-        '@storybook/addon-webpack5-compiler-swc'
+        '@storybook/addon-webpack5-compiler-swc',
+        '@storybook/addon-docs'
     ],
-	webpackFinal: async (config) => {
+
+    webpackFinal: async (config) => {
 		if (config?.resolve?.alias) {
 			config.resolve.alias = {
 				fonts: path.resolve(__dirname, '..', './src/fonts'),
@@ -73,8 +81,10 @@ const config: StorybookConfig = {
 
 		return config;
 	},
-	framework: '@storybook/react-webpack5',
-	swc: () => ({
+
+    framework: '@storybook/react-webpack5',
+
+    swc: () => ({
 		jsc: {
 			transform: {
 				react: {
@@ -82,9 +92,6 @@ const config: StorybookConfig = {
 				},
 			},
 		},
-	}),
-	docs: {
-		autodocs: 'tag',
-	},
+	})
 };
 export default config;
